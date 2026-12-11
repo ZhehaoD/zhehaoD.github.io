@@ -25,7 +25,8 @@ button { font: inherit; cursor: pointer; }
 }
 
 .site-header a { text-decoration: none; }
-.site-header a:hover { color: var(--amber); }
+.site-header button { padding: 0; border: 0; background: none; color: inherit; }
+.site-header :is(a, button):hover { color: var(--amber); }
 .wordmark { font-weight: 650; }
 .site-header nav { display: flex; gap: 24px; color: var(--muted); font-size: .9rem; }
 
@@ -79,7 +80,7 @@ h1, h2 { margin: 0; }
 h1 { font-size: clamp(3rem, 6vw, 6.5rem); font-weight: 620; letter-spacing: -.071em; line-height: .93; }
 h2 { font-size: clamp(1.7rem, 3.45vw, 3.35rem); font-weight: 580; letter-spacing: -.055em; line-height: 1; }
 
-.action, .exhibit-list button, .demo-button, .project-link {
+.action, .exhibit-list button, .demo-button {
   display: inline-flex;
   gap: 16px;
   justify-content: space-between;
@@ -95,7 +96,7 @@ h2 { font-size: clamp(1.7rem, 3.45vw, 3.35rem); font-weight: 580; letter-spacing
 }
 
 .action { margin-top: 30px; color: #1b130d; background: #f2b78e; border-color: #f2b78e; }
-.action:hover, .exhibit-list button:hover, .demo-button:hover, .project-link:hover {
+.action:hover, .exhibit-list button:hover, .demo-button:hover {
   color: #1b130d;
   background: #ffd0a6;
   border-color: #ffd0a6;
@@ -115,7 +116,6 @@ h2 { font-size: clamp(1.7rem, 3.45vw, 3.35rem); font-weight: 580; letter-spacing
 .exhibit-list { display: grid; gap: 8px; margin: 24px 0 20px; }
 .demo { margin: 16px 0; }
 .demo-result { margin: 8px 0 0; }
-.project-link { background: transparent; }
 
 .hotspots { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 .hotspot {

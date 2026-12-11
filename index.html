@@ -1,392 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <link rel="icon" type="image/png" href="/favicon.png"/>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Personal Portfolio</title>
-  <meta content="" name="descriptison">
-  <meta content="" name="keywords">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/icofont/icofont.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/venobox/venobox.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-
-
-
-  <!-- =======================================================
-  * Template Name: Personal - v2.1.0
-  * Template URL: https://bootstrapmade.com/personal-free-resume-bootstrap-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive tour of Zhehao Dong's software projects.">
+  <title>Studio — Zhehao Dong</title>
+  <link rel="canonical" href="https://zhehaod.github.io/">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="studio/studio.css">
+  <script src="studio/unity-build.js" defer></script>
+  <script src="studio/studio.js" defer></script>
 </head>
-
 <body>
-  
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BB8W2X"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-  <!-- ======= Header ======= -->
-  <header id="header" class="header-tops">
+  <header class="site-header">
+    <a class="wordmark" href="./">Zhehao Dong</a>
+    <nav aria-label="Studio navigation">
+      <button type="button" data-view-target="room">Exhibits</button>
+    </nav>
+  </header>
 
-    <div class="container">
-
-      <h1>
-        <a href="index.html" class="name-home">Zhehao(Zen) Dong</a>
-        <a href="index.html" class="name-other">Zhehao Dong</a>
-      </h1>
-      <h2 style="color:#2c3e50">I'm <span class="typing" style="color:#3498db"></span></h2>
-      <nav class="nav-menu d-none d-lg-block">
-        <ul>
-          <li class="active"><a href="#header"> <span>Home</span></a></li>
-          <li><a href="studio/"><span>3D Studio</span></a></li>
-          <li><a href="#about"><span>About</span></a></li>
-          <li><a href="#education"> <span>Education</span></a></li>
-<!--          <li><a href="#projects"> <span>Projects</span></a></li>-->
-          <li><a href="#portfolio"> <span>Projects</span></a></li>
-          <li><a href="#internship"> <span>Internship</span></a></li>
-          <li><a href="#skills"> <span>Skills</span></a></li>
-          <li><a href="https://drive.google.com/file/d/1x7XrCVN6ntrmqbeaYxnHRow3ikce9KRm/view?usp=drive_link" target="_blank"> <span>Resume</span></a></li>
-          <!-- <li><a href="#links"> <span>Resume & Links</span></a></li> -->
-
-        </ul>
-      </nav><!-- .nav-menu -->
-
-      <div class="social-links">
-          <a href="https://www.linkedin.com/in/zhehaod/" target="_blank" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://github.com/ZhehaoD" target="_blank" class="github"><i class="bx bxl-github"></i></a>
-
+  <main class="studio" data-view="entrance">
+    <div class="room">
+      <div class="viewport">
+        <img class="poster" src="assets/img/background/cyberpunk-studio-concept.jpg" alt="" width="1672" height="941" fetchpriority="high">
+        <canvas id="unity-canvas" aria-hidden="true"></canvas>
       </div>
-
-    </div>
-  </header><!-- End Header -->
-
-  <!-- ======= About Section ======= -->
-  <section id="about" class="about">
-
-    <!-- ======= About Me ======= -->
-    <div class="about-me container">
-      <div class="section-title">
-        <h2>About</h2>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-4" data-aos="fade-right">
-           <img src="assets/img/me.jpg" class="img-fluid" alt="">
-        </div>
-        <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-          <p>Focused and enthusiastic developer with a keen interest in software development and artificial intelligence. By comprehensive exposure
-            to the underlying concepts and applying them vividly to various projects, my love for these domains came into being.
-            I am a passionate individual who thrives to build and apply algorithms to solve real-world industry problems.
-          </p>
-          <div class="row">
-            <div class="col-lg-6">
-              <ul>
-                <li><i class="icofont-rounded-right"></i> <strong>Birthday:</strong> 7 May 2004</li>
-                <li><i class="icofont-rounded-right"></i> <strong>Phone:</strong> +86 19519318601</li>
-              </ul>
-            </div>
-            <div class="col-lg-6">
-              <ul>
-                <li><i class="icofont-rounded-right"></i> <strong>City:</strong> Wenzhou, Zhejiang, China</li>
-                <li><i class="icofont-rounded-right"></i> <strong>Email:</strong> zhehaodn@163.com</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- End About Me -->
-
-    <!-- ======= Interests ======= -->
-    <div class="interests container">
-
-      <div class="section-title">
-        <h2>Interests</h2>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-4 col-md-4">
-          <div class="icon-box">
-            <i class="ri-global-line" style="color: rgba(255, 187, 44, 0.6);"></i>
-            <h3>Software Development</h3>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-4 mt-4 mt-md-0">
-          <div class="icon-box">
-            <i class="ri-database-2-line" style="color: rgba(85, 120, 255, 0.6);"></i>
-            <h3>Machine Learning</h3>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-4 mt-4 mt-md-0">
-          <div class="icon-box">
-            <i class="ri-camera-3-line" style="color: rgba(232, 3, 104, 0.6);"></i>
-            <h3>Full Stack Development</h3>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-4 mt-4">
-          <div class="icon-box">
-            <i class="ri-code-s-slash-fill" style="color: rgba(41, 128, 185, 0.6);"></i>
-            <h3>Software Engineering</h3>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-4 mt-4">
-          <div class="icon-box">
-            <i class="ri-english-input" style="color: #1c7d32;"></i>
-            <h3>Natural Language Processing</h3>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-4 mt-4">
-          <div class="icon-box">
-            <i class="ri-file-list-3-line" style="color: rgba(71, 174, 255, 0.6);"></i>
-            <h3>Algorithms</h3>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- End Interests -->
-  </section><!-- End About Section -->
-
-
-
-  <!-- ======= Education Section ======= -->
-  <section id="education" class="services">
-    <div class="container">
-      <div class="section-title">
-        <h2>Education</h2>
-      </div>
-      <div class="row mb-5 align-items-center">
-        <div class="col-md-4" data-aos="fade-right">
-          <img src="assets/img/education/unimelb.jpeg" class="img-fluid" alt="">
-        </div>
-        <div class="col-md-8" data-aos="fade-left" style="padding-left: 10%;">
-          <p style="color:#2c3e50;margin-bottom: 10px;"><em>Bsc in Computing and software system</em></p>
-          <h5 style="margin-bottom: 15px;">February 2024 - Present</h5>
-          <h6 style="color:#2c3e50;margin-bottom: 10px;">Relevant Coursework</h6>
-          <ul style="color:#2c3e50;">
-            <li>Foundations of Computing</li>
-            <li>Foundations of Algorithms</li>
-            <li>Database Systems</li>
-          </ul>
-        </div>
-      </div>
-      <div class="row align-items-center">
-        <div class="col-md-4" data-aos="fade-right">
-          <img src="assets/img/education/HKU.jpeg" class="img-fluid" alt="">
-        </div>
-        <div class="col-md-8" data-aos="fade-left" style="padding-left: 10%;">
-          <p style="color:#fff;margin-bottom: 10px;"><em>Exchange in Computer Science</em></p>
-          <h5 style="color:#fff;margin-bottom: 15px;">January 2025 - December 2025</h5>
-          <h6 style="color:#fff;margin-bottom: 10px;">Relevant Coursework</h6>
-          <ul style="color:#fff;">
-            <li>Object Oriented Programming and Data Structures</li>
-            <li>Algorithms Design</li>
-            <li>Computer Networks</li>
-            <li>Artificial Intelligence</li>
-          </ul>
-        </div>
-      </div>
-  </section>
-  <!-- End Education Section -->
-
-
-
-
-
-
-  <!-- Start Project Section -->
-  <section id="portfolio" class="portfolio">
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Projects</h2>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-12 d-flex justify-content-center">
-          <ul id="portfolio-flters">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-app">Web-App</li>
-            <!-- <li data-filter=".filter-project">Project</li> -->
-          </ul>
-        </div>
-      </div>
-
-      <div class="row portfolio-container">
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-          <center><h4>Honey Management System</h4></center>
-          <div class="portfolio-wrap">
-            <img src="assets/img/project/twitteranalysis.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              
-              <div class="portfolio-links">
-                <a href="projects/HoneyManagementSystem.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Project Details"><i class="bx bx-info-circle"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-          <center><h4>Lawer Mini APP</h4></center>
-          <div class="portfolio-wrap">
-            <img src="assets/img/project/iras.jpeg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              
-              <div class="portfolio-links">
-                <a href="projects/LawerMiniAPP.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Project Details"><i class="bx bx-info-circle"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-       
-
+      <div class="hotspots" hidden>
+        <button class="hotspot honey-hotspot" type="button" data-view-target="honey" aria-label="Honey Management">
+          <span class="hotspot-dot"></span><span class="hotspot-label">Honey Management</span>
+        </button>
+        <button class="hotspot legal-hotspot" type="button" data-view-target="legal" aria-label="Legal Consultation">
+          <span class="hotspot-dot"></span><span class="hotspot-label">Legal Consultation</span>
+        </button>
       </div>
     </div>
-  </section>
 
-  <!-- End Project Section -->
-
-
-  <!-- ======= Internship Section ======= -->
-  <section id="internship" class="services">
-    <div class="container">
-      <div class="section-title">
-        <h2>Internship</h2>
+    <div class="overlay">
+      <div class="intro" data-pane="entrance">
+        <p class="eyebrow">Software engineering portfolio</p>
+        <h1>After Hours<br>Studio</h1>
+        <button class="action" type="button" data-view-target="room">Enter studio <span aria-hidden="true">↗</span></button>
       </div>
-      <div class="row mb-5 align-items-center">
-        <div class="col-md-4" data-aos="fade-right">
-          <img src="assets/img/D5logo.svg" class="img-fluid" alt="D5DATA">
+
+      <div class="panel" data-pane="room" hidden>
+        <p class="eyebrow">Selected work</p>
+        <h2>Explore the studio</h2>
+        <div class="exhibit-list">
+          <button type="button" data-view-target="honey">Honey Management System <span aria-hidden="true">↗</span></button>
+          <button type="button" data-view-target="legal">Legal Consultation Mini App <span aria-hidden="true">↗</span></button>
         </div>
-        <div class="col-md-8" data-aos="fade-left" style="padding-left: 10%;">
-          <p style="color:#2c3e50;margin-bottom: 10px;"><em>Full-stack Development Engineer</em></p>
-          <h5 style="color:#2c3e50;margin-bottom: 15px;">D5DATA CO., LTD., HANGZHOU, CHINA</h5>
-          <p style="color:#2c3e50;margin-bottom: 10px;"><em>December 2025 - Present</em></p>
-          <ul style="color:#2c3e50;">
-            <li>Engineered a scalable cross-platform application exploiting uni-app (Vue 3) and React for frontend, supported by a robust Spring Boot backend and PostgreSQL database.</li>
-            <li>Constructed robust RESTful APIs operating Java and Spring Boot, ensuring seamless data integration and smooth interaction with frontend UI.</li>
-            <li>Designed robust database schemas using PostgreSQL and applied high-performance user session management via Redis.</li>
-          </ul>
+        <button class="back" type="button" data-view-target="entrance">← Back to entrance</button>
+      </div>
+
+      <div class="panel" data-pane="honey" hidden>
+        <button class="back" type="button" data-view-target="room">← Back to studio</button>
+        <p class="eyebrow">Spring Boot · Vue · PostgreSQL</p>
+        <h2>Honey Management System</h2>
+        <p>A full-stack system for managing honey orders, monitoring stock, and reporting monthly revenue.</p>
+        <div class="demo">
+          <button type="button" class="demo-button" aria-controls="honey-result" aria-expanded="false">Simulate an order</button>
+          <p id="honey-result" class="demo-result" hidden>Example order: 6 jars shipped. Stock moves from 48 to 42.</p>
         </div>
       </div>
-      <div class="row align-items-center">
-        <div class="col-md-4" data-aos="fade-right">
-          <img src="assets/img/D5logo.svg" class="img-fluid" alt="D5DATA">
-        </div>
-        <div class="col-md-8" data-aos="fade-left" style="padding-left: 10%;">
-          <p style="color:#fff;margin-bottom: 10px;"><em>Front-end Development Engineer</em></p>
-          <h5 style="color:#fff;margin-bottom: 15px;">D5DATA CO., LTD., HANGZHOU, CHINA</h5>
-          <p style="color:#fff;margin-bottom: 10px;"><em>June 2025 - August 2025</em></p>
-          <ul style="color:#fff;">
-            <li>Developed a cross-platform application leveraging uni-app, Vue 3, React, and TypeScript, integrating Ant Design for a responsive UI.</li>
-            <li>Fulfilling core features including User Authentication, Dynamic Routing, Sidebar Navigation, and a Real-time Chat Interface.</li>
-            <li>Maintained code integrity and version control using Git, handling complex branch merging and conflict resolution.</li>
-            <li>Partnered with the testing team to eliminate 100% of critical blockers prior to launch, achieving a 99.9% crash-free rate in production.</li>
-          </ul>
+
+      <div class="panel" data-pane="legal" hidden>
+        <button class="back" type="button" data-view-target="room">← Back to studio</button>
+        <p class="eyebrow">WeChat Mini Program · Vue</p>
+        <h2>Legal Consultation Mini App</h2>
+        <p>A WeChat mini app with a consultation flow and conversation history that can be filtered by status.</p>
+        <div class="demo">
+          <button type="button" class="demo-button" aria-controls="legal-result" aria-expanded="false">See a consultation</button>
+          <p id="legal-result" class="demo-result" hidden>Example flow: submit a question, open the conversation, and revisit it from your history.</p>
         </div>
       </div>
     </div>
-  </section>
-  <!-- End Internship Section -->
-
-
-  <!-- Start Skills Section -->
-
-  <section id="skills" class="services">
-    <div class="container">
-      <div class="section-title">
-        <h2>Skills</h2>
-      </div>
-      <div class="row">
-        <div class="col-lg-12" data-aos="fade-up">
-          <div class="col-md-12 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100" style="background:#fff">
-            <h4 style="text-align:left;color:#09203a">Languages and Databases</h4>
-                <p style="text-align:left;">
-                  <img src="https://www.vectorlogo.zone/logos/python/python-horizontal.svg" alt="vectorlogo.zone" height="50" width="150">
-                  <img src="https://www.vectorlogo.zone/logos/java/java-horizontal.svg" alt="vectorlogo.zone" height="50" width="120">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/C_Programming_Language.svg" alt="vectorlogo.zone" height="50" width="100">
-                  <img src="https://www.vectorlogo.zone/logos/w3_html5/w3_html5-ar21.svg" alt="vectorlogo.zone">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" alt="upload.wikimedia.org" height="60" width="90">
-                  <img src="https://www.vectorlogo.zone/logos/javascript/javascript-ar21.svg" alt="vectorlogo.zone" height="80" width="110">
-                  <img src="https://www.vectorlogo.zone/logos/typescriptlang/typescriptlang-ar21.svg" alt="vectorlogo.zone" height="80" width="110">
-                  <img src="https://www.vectorlogo.zone/logos/mysql/mysql-horizontal.svg" alt="vectorlogo.zone" height="70" width="130">
-                  <img src="https://www.vectorlogo.zone/logos/postgresql/postgresql-horizontal.svg" alt="vectorlogo.zone" height="50" width="190">
-
-                </p>
-            </div>
-            <div class="col-md-12 mt-4 mt-md-0 icon-box" data-aos="lefade-up" data-aos-delay="100" style="background:#fff">
-              <h4 style="text-align:left;color:#09203a">Frameworks</h4>
-                <p style="text-align:left;">
-                  <img src="https://www.vectorlogo.zone/logos/springio/springio-ar21.svg" alt="vectorlogo.zone">
-                  <img src="https://www.vectorlogo.zone/logos/nodejs/nodejs-horizontal.svg" alt="vectorlogo.zone">
-                  <img src="https://www.vectorlogo.zone/logos/reactjs/reactjs-ar21.svg" alt="vectorlogo.zone">
-                  <img src="https://www.vectorlogo.zone/logos/vuejs/vuejs-ar21.svg" alt="vectorlogo.zone">
-              </p>
-          </div>
-          <div class="col-md-12 mt-4 mt-md-0 icon-box" data-aos="lefade-up" data-aos-delay="100" style="background:#fff">
-              <h4 style="text-align:left;color:#09203a">Tools</h4>
-                <p style="text-align:left;">
-                  <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-ar21.svg" alt="vectorlogo.zone">
-              </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- End Skills Section -->
-
-
-
-
-  <!-- Start Links section -->
-  <section id="links" class="services">
-    <div class="container">
-      <div class="section-title">
-        <h2>Resume & Links</h2>
-      </div>
-      <div class="row">
-        <div class="col-md-3 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100">
-          <a href="https://drive.google.com/file/d/1x7XrCVN6ntrmqbeaYxnHRow3ikce9KRm/view?usp=sharing" target="_blank"><div class="icon"><i class="icofont-page"></i></div></a>
-          <h4 class="title"><a href="https://drive.google.com/file/d/1x7XrCVN6ntrmqbeaYxnHRow3ikce9KRm/view?usp=sharing" target="_blank">Resume</a></h4>
-          <p class="description" style="color:#2c3e50;">The link contains downloadable resume</p>
-        </div>
-
-      </div>
-    </div>
-  </section> <!--End Links Section -->
-
-
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/jquery/jquery.min.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/venobox/venobox.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script type="text/javascript">
-    var typed = new Typed('.typing',{
-      strings: ["Programmer", "Full Stack Developer", "AI Enthusiast"],
-      loop: true,
-      typeSpeed: 65,
-      backSpeed: 65
-    });
-  </script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+    <noscript><p class="notice">Enable JavaScript to explore the studio.</p></noscript>
+  </main>
 </body>
-
 </html>

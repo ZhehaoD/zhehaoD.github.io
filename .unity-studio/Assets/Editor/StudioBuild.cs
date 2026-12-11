@@ -17,7 +17,8 @@ public static class StudioBuild
     {
         string repository = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
         string website = Path.Combine(repository, "studio");
-        string player = Path.Combine(website, "player");
+        string project = Path.GetDirectoryName(Application.dataPath);
+        string player = Path.Combine(project, "Temp", "StudioWeb", "player");
         CreateScene(repository);
 
         PlayerSettings.companyName = "Zhehao Dong";
@@ -89,11 +90,16 @@ public static class StudioBuild
 
     private static void WritePlayerConfig(string website, string build)
     {
+        string webBuild = Path.Combine(website, "player", "Build");
+        Directory.CreateDirectory(webBuild);
+
         string Locate(string suffix)
         {
             string file = Directory.EnumerateFiles(build).Single(path =>
                 path.EndsWith(suffix, StringComparison.Ordinal) || path.EndsWith(suffix + ".unityweb", StringComparison.Ordinal));
-            return "player/Build/" + Uri.EscapeDataString(Path.GetFileName(file));
+            string name = Path.GetFileName(file);
+            File.Copy(file, Path.Combine(webBuild, name), true);
+            return "studio/player/Build/" + Uri.EscapeDataString(name);
         }
 
         File.WriteAllLines(Path.Combine(website, "unity-build.js"), new[]
@@ -105,7 +111,7 @@ public static class StudioBuild
             $"    dataUrl: \"{Locate(".data")}\",",
             $"    frameworkUrl: \"{Locate(".framework.js")}\",",
             $"    codeUrl: \"{Locate(".wasm")}\",",
-            "    streamingAssetsUrl: \"player/StreamingAssets\",",
+            "    streamingAssetsUrl: \"studio/player/StreamingAssets\",",
             "    companyName: \"Zhehao Dong\",",
             "    productName: \"After Hours Studio\",",
             "    productVersion: \"1.0\"",

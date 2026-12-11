@@ -47,7 +47,7 @@ function selectView(view) {
   heading.focus({ preventScroll: true });
 }
 
-studio.addEventListener("click", (event) => {
+document.addEventListener("click", (event) => {
   const viewButton = event.target.closest("button[data-view-target]");
   if (viewButton) {
     selectView(viewButton.dataset.viewTarget);
