@@ -1,11 +1,13 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public static class StudioBuild
 {
@@ -23,6 +25,7 @@ public static class StudioBuild
 
         PlayerSettings.companyName = "Zhehao Dong";
         PlayerSettings.productName = "After Hours Studio";
+        PlayerSettings.bundleVersion = "2.0";
         PlayerSettings.SplashScreen.show = false;
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
         PlayerSettings.WebGL.decompressionFallback = true;
@@ -64,7 +67,7 @@ public static class StudioBuild
         camera.transform.position = new Vector3(0f, 0f, -10f);
         camera.clearFlags = CameraClearFlags.SolidColor;
         camera.backgroundColor = Color.black;
-        camera.gameObject.AddComponent<StudioCamera>();
+        var studioCamera = camera.gameObject.AddComponent<StudioCamera>();
 
         var backdrop = GameObject.CreatePrimitive(PrimitiveType.Quad);
         backdrop.name = "Studio backdrop";
@@ -82,10 +85,46 @@ public static class StudioBuild
         material.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(destination);
         backdrop.GetComponent<MeshRenderer>().sharedMaterial = material;
         EditorUtility.SetDirty(material);
+        CreatePortfolio(studioCamera);
         AssetDatabase.SaveAssets();
 
         if (!EditorSceneManager.SaveScene(scene, ScenePath))
             throw new BuildFailedException("Could not save the Studio scene.");
+    }
+
+    private static void CreatePortfolio(StudioCamera camera)
+    {
+        const string sources = "Assets/Portfolio";
+        const string settingsPath = GeneratedFolder + "/PortfolioPanel.asset";
+        var settings = AssetDatabase.LoadAssetAtPath<PanelSettings>(settingsPath);
+        if (settings == null)
+        {
+            settings = ScriptableObject.CreateInstance<PanelSettings>();
+            AssetDatabase.CreateAsset(settings, settingsPath);
+        }
+
+        settings.themeStyleSheet = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(sources + "/StudioTheme.tss");
+        EditorUtility.SetDirty(settings);
+        var images = AssetDatabase.FindAssets("t:Texture2D", new[] { sources + "/Images" })
+            .Select(AssetDatabase.GUIDToAssetPath)
+            .Select(path =>
+            {
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                if (importer.maxTextureSize != 512 || importer.mipmapEnabled)
+                {
+                    importer.maxTextureSize = 512;
+                    importer.mipmapEnabled = false;
+                    importer.npotScale = TextureImporterNPOTScale.None;
+                    importer.SaveAndReimport();
+                }
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            }).ToArray();
+
+        var screen = new GameObject("Studio Portfolio");
+        screen.AddComponent<UIDocument>().panelSettings = settings;
+        screen.AddComponent<StudioPortfolio>().Configure(camera,
+            AssetDatabase.LoadAssetAtPath<TextAsset>(sources + "/Portfolio.json"),
+            AssetDatabase.LoadAssetAtPath<StyleSheet>(sources + "/Studio.uss"), images);
     }
 
     private static void WritePlayerConfig(string website, string build)
@@ -99,7 +138,10 @@ public static class StudioBuild
                 path.EndsWith(suffix, StringComparison.Ordinal) || path.EndsWith(suffix + ".unityweb", StringComparison.Ordinal));
             string name = Path.GetFileName(file);
             File.Copy(file, Path.Combine(webBuild, name), true);
-            return "studio/player/Build/" + Uri.EscapeDataString(name);
+            using var digest = SHA256.Create();
+            using var stream = File.OpenRead(file);
+            string revision = BitConverter.ToString(digest.ComputeHash(stream)).Replace("-", "").Substring(0, 12);
+            return "studio/player/Build/" + Uri.EscapeDataString(name) + "?v=" + revision;
         }
 
         File.WriteAllLines(Path.Combine(website, "unity-build.js"), new[]
@@ -114,7 +156,7 @@ public static class StudioBuild
             "    streamingAssetsUrl: \"studio/player/StreamingAssets\",",
             "    companyName: \"Zhehao Dong\",",
             "    productName: \"After Hours Studio\",",
-            "    productVersion: \"1.0\"",
+            $"    productVersion: \"{PlayerSettings.bundleVersion}\"",
             "  }",
             "};"
         });

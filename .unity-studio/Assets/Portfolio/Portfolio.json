@@ -1,0 +1,333 @@
+{
+  "sections": [
+    {
+      "key": "about",
+      "title": "About",
+      "entries": [
+        {
+          "title": "Zhehao (Zen) Dong",
+          "meta": "Programmer · Full Stack Developer · AI Enthusiast",
+          "image": "portrait",
+          "paragraphs": [
+            "Focused and enthusiastic developer with a keen interest in software development and artificial intelligence. By comprehensive exposure to the underlying concepts and applying them vividly to various projects, my love for these domains came into being. I am a passionate individual who thrives to build and apply algorithms to solve real-world industry problems."
+          ],
+          "items": [
+            "Birthday: 7 May 2004",
+            "Phone: +86 19519318601",
+            "City: Wenzhou, Zhejiang, China",
+            "Email: zhehaodn@163.com"
+          ],
+          "links": []
+        },
+        {
+          "title": "Interests",
+          "meta": "",
+          "image": "",
+          "paragraphs": [],
+          "items": [
+            "Software Development",
+            "Machine Learning",
+            "Full Stack Development",
+            "Software Engineering",
+            "Natural Language Processing",
+            "Algorithms"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "key": "education",
+      "title": "Education",
+      "entries": [
+        {
+          "title": "The University of Melbourne",
+          "meta": "Bsc in Computing and software system · February 2024 - Present",
+          "image": "melbourne",
+          "paragraphs": [
+            "Relevant coursework"
+          ],
+          "items": [
+            "Foundations of Computing",
+            "Foundations of Algorithms",
+            "Database Systems"
+          ],
+          "links": []
+        },
+        {
+          "title": "The University of Hong Kong",
+          "meta": "Exchange in Computer Science · January 2025 - December 2025",
+          "image": "hong-kong",
+          "paragraphs": [
+            "Relevant coursework"
+          ],
+          "items": [
+            "Object Oriented Programming and Data Structures",
+            "Algorithms Design",
+            "Computer Networks",
+            "Artificial Intelligence"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "key": "internship",
+      "title": "Internship",
+      "entries": [
+        {
+          "title": "Full-stack Development Engineer",
+          "meta": "D5DATA CO., LTD., HANGZHOU, CHINA · December 2025 - Present",
+          "image": "d5data",
+          "paragraphs": [],
+          "items": [
+            "Engineered a scalable cross-platform application exploiting uni-app (Vue 3) and React for frontend, supported by a robust Spring Boot backend and PostgreSQL database.",
+            "Constructed robust RESTful APIs operating Java and Spring Boot, ensuring seamless data integration and smooth interaction with frontend UI.",
+            "Designed robust database schemas using PostgreSQL and applied high-performance user session management via Redis."
+          ],
+          "links": []
+        },
+        {
+          "title": "Front-end Development Engineer",
+          "meta": "D5DATA CO., LTD., HANGZHOU, CHINA · June 2025 - August 2025",
+          "image": "d5data",
+          "paragraphs": [],
+          "items": [
+            "Developed a cross-platform application leveraging uni-app, Vue 3, React, and TypeScript, integrating Ant Design for a responsive UI.",
+            "Fulfilling core features including User Authentication, Dynamic Routing, Sidebar Navigation, and a Real-time Chat Interface.",
+            "Maintained code integrity and version control using Git, handling complex branch merging and conflict resolution.",
+            "Partnered with the testing team to eliminate 100% of critical blockers prior to launch, achieving a 99.9% crash-free rate in production."
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "key": "skills",
+      "title": "Skills",
+      "entries": [
+        {
+          "title": "Languages and Databases",
+          "meta": "",
+          "image": "",
+          "paragraphs": [],
+          "items": [
+            "Python",
+            "Java",
+            "C",
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "TypeScript",
+            "MySQL",
+            "PostgreSQL"
+          ],
+          "links": []
+        },
+        {
+          "title": "Frameworks",
+          "meta": "",
+          "image": "",
+          "paragraphs": [],
+          "items": [
+            "Spring",
+            "Node.js",
+            "React",
+            "Vue.js"
+          ],
+          "links": []
+        },
+        {
+          "title": "Tools",
+          "meta": "",
+          "image": "",
+          "paragraphs": [],
+          "items": [
+            "Git"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "key": "links",
+      "title": "Résumé & links",
+      "entries": [
+        {
+          "title": "Connect or download",
+          "meta": "",
+          "image": "",
+          "paragraphs": [],
+          "items": [],
+          "links": [
+            {
+              "label": "Open résumé",
+              "address": "https://drive.google.com/file/d/1x7XrCVN6ntrmqbeaYxnHRow3ikce9KRm/view?usp=sharing"
+            },
+            {
+              "label": "LinkedIn",
+              "address": "https://www.linkedin.com/in/zhehaod/"
+            },
+            {
+              "label": "GitHub",
+              "address": "https://github.com/ZhehaoD"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Honey Management System",
+      "meta": "Java, Spring Boot, MyBatis Plus, PostgreSQL, Vue 3, Redis, Axios",
+      "image": "honey",
+      "paragraphs": [
+        "Architected a decoupled Spring Boot/Vue 3 application; built RESTful APIs for authentication, notifications & orders, and optimised CRUD operations via MyBatis Plus. Designed a modern, responsive frontend using Vue 3 with Axios for seamless API communication and real-time data updates. Implemented Redis caching to optimize query performance and reduce database load, improving response times significantly.",
+        "Security & Permissions (RBAC): Executed RBAC for strict privilege isolation—standard users managed orders; admins had advanced permissions (user lifecycle, announcements, content moderation). Implemented comprehensive user authentication and role-based access control to ensure secure access to system resources.",
+        "Data Analytics: Constructed administrative analytics module, utilising complex SQL aggregations to calculate and visualise monthly revenue and operational trends, providing real-time insights for management. The analytics dashboard enables data-driven decision making through interactive visualisations and comprehensive reporting."
+      ],
+      "items": [],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "address": "https://github.com/ZhehaoD/Springboots"
+        }
+      ],
+      "key": "honey",
+      "isTemplate": false,
+      "demo": "Example order: 6 jars shipped. Stock moves from 48 to 42."
+    },
+    {
+      "title": "Legal Consultation Mini App",
+      "meta": "WeChat Mini Program, Vue, VueRouter, uView UI",
+      "image": "legal",
+      "paragraphs": [
+        "Users log in via WeChat upon entering, then access the UI-spec-designed homepage. Inputting consultation content navigates to the conversation page, where a top sidebar button records all past conversations.",
+        "VueRouter manages bottom tab bar navigation and conversation switching. uView-designed Q&A history cards (with circular and line decorations) let users return to specific conversations when clicked, and a filter button sorts records by \"completed\" or \"in progress\" status."
+      ],
+      "items": [],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "address": "https://github.com/ZhehaoD/Springboots"
+        }
+      ],
+      "key": "legal",
+      "isTemplate": false,
+      "demo": "Example flow: submit a question, open the conversation, and revisit it from your history."
+    },
+    {
+      "title": "Image Generator",
+      "meta": "Tensorflow, Python, numpy, keras, pandas",
+      "image": "gan",
+      "paragraphs": [
+        "Developed an image generator based on Generative Adversarial Network (GAN) which aims at generating a set of realistic images (fake images which look like real) from a real dataset.",
+        "The developed system was tested on a human-face database and loss was calculated by comparing the PCAs of generated and the original image."
+      ],
+      "items": [],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "address": "https://github.com/rajaprerak/Generative_Model"
+        }
+      ],
+      "key": "gan",
+      "isTemplate": true
+    },
+    {
+      "title": "ML-DL web app",
+      "meta": "Flask, Python, Heroku, SQlite, HTML, CSS",
+      "image": "ml",
+      "paragraphs": [
+        "The web app created for showcasing machine learning and deep learning projects. The app consists of the flask as backend and bootstrap for the frontend part. The projects include text summarizer, image classifier and iris classifier."
+      ],
+      "items": [],
+      "links": [
+        {
+          "label": "Original demo",
+          "address": "https://ml-dl-webapp.herokuapp.com/"
+        },
+        {
+          "label": "Source on GitHub",
+          "address": "https://github.com/rajaprerak/ML_DL_WebApp"
+        }
+      ],
+      "key": "ml",
+      "isTemplate": true
+    },
+    {
+      "title": "Music Streaming Website",
+      "meta": "Django, HTML, CSS, Bootstrap, AWS S3, Heroku",
+      "image": "music",
+      "paragraphs": [
+        "Django based music streaming website.",
+        "User can register/login to the web app, play song, view detailed information of song, search song based on filters such as language and singers, create playlist, add/remove songs to/from playlist, add/remove songs to/from favourites, explore recently played songs."
+      ],
+      "items": [],
+      "links": [
+        {
+          "label": "Original demo",
+          "address": "https://galvanic-music.herokuapp.com/"
+        },
+        {
+          "label": "Source on GitHub",
+          "address": "https://github.com/rajaprerak/MusicPlayer"
+        }
+      ],
+      "key": "music",
+      "isTemplate": true
+    },
+    {
+      "title": "Movie Recommender",
+      "meta": "Django, HTML, CSS, JavaScript, Bootstrap, SQLite, Pandas, AWS S3, Heroku",
+      "image": "movies",
+      "paragraphs": [
+        "Django based movie recommender system. I have used collaborative filtering technique to recommend movies to the users.",
+        "User can register/login to the web app. Search through different movies and explore them. User can get movie recommendations based on the ratings he/she gives to the movie. User can add movies to their watch list."
+      ],
+      "items": [],
+      "links": [
+        {
+          "label": "Original demo",
+          "address": "https://awesome-movie-recommender.herokuapp.com/"
+        },
+        {
+          "label": "Source on GitHub",
+          "address": "https://github.com/rajaprerak/movie_recommender"
+        }
+      ],
+      "key": "movies",
+      "isTemplate": true
+    },
+    {
+      "title": "Resume Section Classifier",
+      "meta": "Python, scikit-learn, numpy, pandas",
+      "image": "resume",
+      "paragraphs": [
+        "Given the Resume of a person, detect the section words such as experience, skills, projects, etc. Implemented different machine learning algorithms to get the desired output."
+      ],
+      "items": [],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "address": "https://github.com/rajaprerak/ResumeSectionClassifier"
+        }
+      ],
+      "key": "resume",
+      "isTemplate": true
+    },
+    {
+      "title": "Video Description Generator",
+      "meta": "Tensorflow, NLTK, Keras, Python, Opencv",
+      "image": "video",
+      "paragraphs": [
+        "Project aims at generating a description of a given video. The steps include Object detection in video frames using Convolutional Neural Network followed by generating text for each frame using a recurrent neural network and thereby generating tags with the help of natural language processing."
+      ],
+      "items": [],
+      "links": [],
+      "key": "video",
+      "isTemplate": true
+    }
+  ]
+}

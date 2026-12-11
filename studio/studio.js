@@ -1,63 +1,61 @@
 const studio = document.querySelector(".studio");
-const hotspots = studio.querySelector(".hotspots");
-const panes = new Map(Array.from(studio.querySelectorAll("[data-pane]"), (pane) => [pane.dataset.pane, pane]));
+const intro = studio.querySelector(".intro");
+const enter = intro.querySelector(".action");
+const status = intro.querySelector(".status");
+const canvas = document.querySelector("#unity-canvas");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let player;
-let playerLoad;
 
-function applyUnityView(view, animate) {
-  player?.SendMessage("Studio Camera", "SetView", `${view}:${animate && !reducedMotion.matches ? "move" : "snap"}`);
-}
+async function enterStudio() {
+  enter.disabled = true;
+  status.textContent = "Loading the studio…";
 
-function loadUnity() {
   const build = window.unityStudioBuild;
-  if (!build || playerLoad) return;
-
   const loader = document.createElement("script");
-  loader.src = build.loaderUrl;
-  playerLoad = new Promise((resolve, reject) => {
-    loader.addEventListener("load", resolve, { once: true });
-    loader.addEventListener("error", reject, { once: true });
-    document.head.append(loader);
-  })
-    .then(() => createUnityInstance(document.querySelector("#unity-canvas"), build.config))
-    .then((instance) => {
-      player = instance;
-      applyUnityView(studio.dataset.view, false);
-      studio.classList.add("has-unity");
-    })
-    .catch(() => {
-      loader.remove();
-      playerLoad = undefined;
+  const events = new AbortController();
+  let player;
+  let timeout;
+
+  try {
+    if (!build) throw new Error("Studio build not found");
+    const ready = new Promise((resolve) => {
+      document.addEventListener("studio-player-ready", resolve, { once: true, signal: events.signal });
     });
+
+    loader.src = build.loaderUrl;
+    const loaded = new Promise((resolve, reject) => {
+      loader.addEventListener("load", resolve, { once: true });
+      loader.addEventListener("error", reject, { once: true });
+      document.head.append(loader);
+    }).then(() => createUnityInstance(canvas, build.config, (progress) => {
+      if (!events.signal.aborted) status.textContent = `Loading the studio… ${Math.round(progress * 100)}%`;
+    })).then((instance) => {
+      if (events.signal.aborted) {
+        return instance.Quit();
+      }
+      player = instance;
+    });
+
+    const deadline = new Promise((_, reject) => {
+      timeout = setTimeout(() => reject(new Error("Studio startup timed out")), 60000);
+    });
+    await Promise.race([Promise.all([ready, loaded]), deadline]);
+
+    const updateMotion = () => player.SendMessage("Studio Portfolio", "SetMotion", reducedMotion.matches ? "off" : "on");
+    updateMotion();
+    reducedMotion.addEventListener("change", updateMotion);
+    studio.classList.add("has-unity");
+    intro.hidden = true;
+    canvas.inert = false;
+    canvas.focus({ preventScroll: true });
+  } catch {
+    loader.remove();
+    player?.Quit().catch(() => {});
+    enter.disabled = false;
+    status.textContent = "The studio could not start. Try again.";
+  } finally {
+    clearTimeout(timeout);
+    events.abort();
+  }
 }
 
-function selectView(view) {
-  const pane = panes.get(view);
-  if (!pane) return;
-
-  studio.dataset.view = view;
-  for (const item of panes.values()) item.hidden = item !== pane;
-  hotspots.hidden = view !== "room";
-  applyUnityView(view, true);
-  if (view === "room") loadUnity();
-
-  const heading = pane.querySelector("h1, h2");
-  heading.tabIndex = -1;
-  heading.focus({ preventScroll: true });
-}
-
-document.addEventListener("click", (event) => {
-  const viewButton = event.target.closest("button[data-view-target]");
-  if (viewButton) {
-    selectView(viewButton.dataset.viewTarget);
-    return;
-  }
-
-  const demo = event.target.closest(".demo-button");
-  if (demo) {
-    const result = document.getElementById(demo.getAttribute("aria-controls"));
-    result.hidden = !result.hidden;
-    demo.setAttribute("aria-expanded", String(!result.hidden));
-  }
-});
+enter.addEventListener("click", enterStudio);
