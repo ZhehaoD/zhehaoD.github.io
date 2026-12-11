@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive tour of Zhehao Dong's software projects.">
+  <title>Studio — Zhehao Dong</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="studio.css">
+  <script src="unity-build.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../">Zhehao Dong</a>
+    <nav aria-label="Portfolio">
+      <a href="../#portfolio">Projects</a>
+      <a href="https://drive.google.com/file/d/1x7XrCVN6ntrmqbeaYxnHRow3ikce9KRm/view?usp=drive_link">Resume</a>
+    </nav>
+  </header>
+
+  <main class="studio" data-view="entrance">
+    <div class="room">
+      <div class="viewport">
+        <img class="poster" src="../assets/img/background/cyberpunk-studio-concept.jpg" alt="" width="1672" height="941" fetchpriority="high">
+        <canvas id="unity-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="hotspots" hidden>
+        <button class="hotspot honey-hotspot" type="button" data-view-target="honey" aria-label="Honey Management">
+          <span class="hotspot-dot"></span><span class="hotspot-label">Honey Management</span>
+        </button>
+        <button class="hotspot legal-hotspot" type="button" data-view-target="legal" aria-label="Legal Consultation">
+          <span class="hotspot-dot"></span><span class="hotspot-label">Legal Consultation</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="overlay">
+      <div class="intro" data-pane="entrance">
+        <p class="eyebrow">Software engineering portfolio</p>
+        <h1>After Hours<br>Studio</h1>
+        <button class="action" type="button" data-view-target="room">Enter studio <span aria-hidden="true">↗</span></button>
+      </div>
+
+      <div class="panel" data-pane="room" hidden>
+        <p class="eyebrow">Selected work</p>
+        <h2>Explore the studio</h2>
+        <div class="exhibit-list">
+          <button type="button" data-view-target="honey">Honey Management System <span aria-hidden="true">↗</span></button>
+          <button type="button" data-view-target="legal">Legal Consultation Mini App <span aria-hidden="true">↗</span></button>
+        </div>
+        <button class="back" type="button" data-view-target="entrance">← Back to entrance</button>
+      </div>
+
+      <div class="panel" data-pane="honey" hidden>
+        <button class="back" type="button" data-view-target="room">← Back to studio</button>
+        <p class="eyebrow">Spring Boot · Vue · PostgreSQL</p>
+        <h2>Honey Management System</h2>
+        <p>A full-stack system for managing honey orders and tracking inventory.</p>
+        <div class="demo">
+          <button type="button" class="demo-button" aria-controls="honey-result" aria-expanded="false">Simulate an order</button>
+          <p id="honey-result" class="demo-result" hidden>Example order: 6 jars shipped. Stock moves from 48 to 42.</p>
+        </div>
+        <a class="project-link" href="../projects/HoneyManagementSystem.html">View project <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="panel" data-pane="legal" hidden>
+        <button class="back" type="button" data-view-target="room">← Back to studio</button>
+        <p class="eyebrow">WeChat Mini Program · Vue</p>
+        <h2>Legal Consultation Mini App</h2>
+        <p>A WeChat mini app with a consultation flow and conversation history that can be filtered by status.</p>
+        <div class="demo">
+          <button type="button" class="demo-button" aria-controls="legal-result" aria-expanded="false">See a consultation</button>
+          <p id="legal-result" class="demo-result" hidden>Example flow: submit a question, open the conversation, and revisit it from your history.</p>
+        </div>
+        <a class="project-link" href="../projects/LawerMiniAPP.html">View project <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to explore the studio, or open <a href="../#portfolio">the project list</a>.</p></noscript>
+  </main>
+</body>
+</html>
